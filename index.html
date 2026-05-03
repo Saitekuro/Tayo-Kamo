@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidature RP - Tayu Kamo</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #111520;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #aab1c5;
+      --accent: #9b7cff;
+      --accent-2: #ff6f91;
+      --success: #80ffdb;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(155, 124, 255, 0.24), transparent 28%),
+        radial-gradient(circle at 80% 0%, rgba(255, 111, 145, 0.18), transparent 25%),
+        linear-gradient(135deg, #08090d 0%, #111520 48%, #090a0f 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      margin: 16px auto 56px;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: rgba(10, 12, 18, 0.72);
+      backdrop-filter: blur(18px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 28px rgba(155, 124, 255, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: center;
+      min-height: calc(100vh - 140px);
+      padding-bottom: 72px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(155, 124, 255, 0.28);
+      border-radius: 999px;
+      color: #d9d0ff;
+      background: rgba(155, 124, 255, 0.10);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 18px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      line-height: 0.88;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ffffff 0%, #cfc5ff 42%, #ffb6c8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p,
+    .section-header p,
+    .card p,
+    .card li,
+    .timeline-item p,
+    .footer {
+      color: var(--muted);
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button.primary {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 18px 48px rgba(155, 124, 255, 0.25);
+    }
+
+    .button.secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 22px;
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .avatar {
+      height: 360px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.22), transparent 16%),
+        linear-gradient(145deg, rgba(155,124,255,0.78), rgba(255,111,145,0.62)),
+        url("https://images.unsplash.com/photo-1612178537253-bccd437b730e?auto=format&fit=crop&w=900&q=80");
+      background-blend-mode: screen, multiply, normal;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar::after {
+      content: "TAYU KAMO";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.42);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    section {
+      padding: 86px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      color: var(--accent-2);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.7rem);
+      line-height: 0.95;
+    }
+
+    .section-header p {
+      max-width: 440px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 24px;
+      min-height: 190px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 60px rgba(0,0,0,0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(155, 124, 255, 0.45);
+      background: rgba(255, 255, 255, 0.085);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: rgba(155, 124, 255, 0.14);
+      border: 1px solid rgba(155, 124, 255, 0.26);
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .card p + p {
+      margin-top: 14px;
+    }
+
+    ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    li::before {
+      content: "✦";
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .wide-card {
+      grid-column: span 2;
+    }
+
+    .full-card {
+      grid-column: 1 / -1;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.045);
+    }
+
+    .timeline-item span {
+      color: #d9d0ff;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .timeline-item p {
+      line-height: 1.65;
+    }
+
+    .quote {
+      position: relative;
+      padding: 34px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(155,124,255,0.18), rgba(255,111,145,0.12));
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .quote::before {
+      content: "“";
+      position: absolute;
+      right: 24px;
+      top: -42px;
+      font-size: 11rem;
+      color: rgba(255,255,255,0.08);
+      font-family: Georgia, serif;
+    }
+
+    .quote p {
+      font-size: clamp(1.3rem, 3vw, 2.1rem);
+      line-height: 1.35;
+      max-width: 860px;
+    }
+
+    .footer {
+      padding: 44px 0 60px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .profile-card {
+        order: -1;
+      }
+
+      .wide-card {
+        grid-column: span 1;
+      }
+
+      .section-header,
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .navbar {
+        top: 10px;
+        margin-bottom: 34px;
+      }
+
+      .avatar {
+        height: 280px;
+      }
+
+      .stats,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="navbar">
+      <a class="brand" href="#top" aria-label="Retour à l'accueil">
+        <span class="brand-mark">✦</span>
+        <span>Candidature RP</span>
+      </a>
+      <div class="nav-links" aria-label="Navigation principale">
+        <a href="#personnage">Personnage</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#diplomatie">Diplomatie</a>
+        <a href="#science">Science</a>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span class="pulse"></span> Candidature ouverte - Jujutsu Kaisen RP</div>
+        <h1><span class="gradient-text">Tayu</span><br />Kamo</h1>
+        <p>
+          Héritier du clan Kamo, Tayu est un exorciste aveugle façonné par une éducation brutale,
+          par l'obsession de la discipline et par une énergie occulte puissante mais instable.
+          Sa trajectoire mélange diplomatie, recherche scientifique et dépassement des limites
+          imposées par Eiko Kamo, son père.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#histoire">Lire l'histoire</a>
+          <a class="button secondary" href="#science">Voir l'Arc de Sang</a>
+        </div>
+      </div>
+
+      <aside class="profile-card reveal" aria-label="Carte du personnage">
+        <div class="avatar"></div>
+        <div class="stats">
+          <div class="stat">
+            <strong>Kamo</strong>
+            <span>Clan d'origine</span>
+          </div>
+          <div class="stat">
+            <strong>Aveugle</strong>
+            <span>Perception occulte</span>
+          </div>
+          <div class="stat">
+            <strong>Arc de Sang</strong>
+            <span>Technique à optimiser</span>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="personnage">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Fiche RP</div>
+          <h2>Un héritier devenu anomalie.</h2>
+        </div>
+        <p>
+          Le PDF ne donne pas d'informations HRP précises. La page est donc recentrée sur toutes
+          les informations RP fournies pour Tayu Kamo.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-icon">👤</div>
+          <h3>Identité</h3>
+          <ul>
+            <li>Nom : <strong>Tayu Kamo</strong></li>
+            <li>Clan : <strong>Kamo</strong></li>
+            <li>Père : <strong>Eiko Kamo</strong></li>
+            <li>Univers : <strong>Jujutsu Kaisen</strong></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🩸</div>
+          <h3>Énergie occulte</h3>
+          <p>
+            Son énergie est puissante mais instable, difficile à canaliser selon les standards
+            stricts du clan. Elle réagit fortement à ses émotions, ce qui peut faire dégénérer
+            une situation sous pression.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🌑</div>
+          <h3>Perception</h3>
+          <p>
+            Sa cécité l'oblige à abandonner le monde visible. Il apprend à ressentir les flux
+            d'énergie, les intentions, les hésitations, les tensions et les mouvements autour de lui.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="histoire">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Histoire</div>
+          <h2>Forgé comme une arme parfaite.</h2>
+        </div>
+        <p>
+          Tayu n'avance plus pour être accepté par son père. Il avance pour découvrir jusqu'où
+          il peut aller au-delà des limites qu'Eiko Kamo lui a imposées.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card full-card reveal">
+          <div class="card-icon">📖</div>
+          <h3>Naissance au sein du clan Kamo</h3>
+          <p>
+            Tayu Kamo est né au sein du prestigieux clan Kamo, l'une des grandes familles
+            d'exorcistes, où le sang et la discipline priment sur toute forme d'affection. Dès
+            sa naissance, il est perçu non pas comme un enfant, mais comme un potentiel à exploiter.
+          </p>
+          <p>
+            Son énergie occulte est immédiatement jugée particulière : puissante mais instable,
+            difficile à canaliser selon les standards stricts du clan. Cette instabilité inquiète
+            les anciens, mais son père, Eiko Kamo, décide de le prendre en charge personnellement.
+          </p>
+          <p>
+            Eiko est froid, rigide et entièrement dévoué à la logique de la survie dans un monde
+            rempli de fléaux. Il considère que l'amour et la douceur ne sont que des faiblesses
+            inutiles. Pour lui, un fils n'est pas une personne à protéger, mais un être à forger
+            jusqu'à devenir une arme parfaite.
+          </p>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">⚔️</div>
+          <h3>Entraînement et pression</h3>
+          <p>
+            Tayu grandit dans un environnement dépourvu de tendresse, où chaque jour est rythmé
+            par des entraînements intensifs, des corrections brutales et des exigences constantes.
+            Très tôt, il apprend à se lever avant l'aube, à contrôler sa respiration, à stabiliser
+            son énergie occulte et à répéter inlassablement les mêmes exercices jusqu'à l'épuisement.
+          </p>
+          <p>
+            Son père ne le félicite jamais et ne montre aucune reconnaissance. Malgré des capacités
+            prometteuses, l'instabilité émotionnelle de son énergie devient un problème majeur pour
+            le clan Kamo. Tayu comprend alors que seule la performance a de la valeur, ce qui crée
+            en lui une résignation mêlée à une frustration silencieuse.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🔥</div>
+          <h3>La mission</h3>
+          <p>
+            Lorsque Tayu est confronté à de vraies missions, Eiko l'emmène sur le terrain pour
+            tester ses limites. Face à un fléau né de la peur et de la haine humaine, écrasant
+            et imprévisible, Tayu hésite une fraction de seconde.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🕯️</div>
+          <h3>La cécité imposée</h3>
+          <p>
+            Cette hésitation perturbe son énergie et ouvre une faille. Eiko élimine la créature,
+            puis juge que Tayu dépend trop de ses sens physiques, surtout de la vue. Dans un acte
+            volontaire et brutal, il détruit la perception visuelle de son propre fils.
+          </p>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">✨</div>
+          <h3>Voir avec l'énergie</h3>
+          <p>
+            Lorsque Tayu reprend conscience, il est plongé dans une obscurité totale. Cette cécité
+            n'est pas un accident, mais une étape imposée pour le forcer à développer une perception
+            plus profonde de l'énergie occulte.
+          </p>
+          <p>
+            Les jours suivants sont marqués par la confusion, les chutes et la douleur. Peu à peu,
+            il ressent autrement : les flux d'énergie, les intentions et les mouvements. Là où il
+            n'y a plus de lumière, une nouvelle forme de perception émerge. Ce n'est plus avec ses
+            yeux qu'il voit, mais avec son énergie.
+          </p>
+        </article>
+
+        <article class="card full-card reveal">
+          <div class="card-icon">🧭</div>
+          <h3>Repères narratifs</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span>Origine</span>
+              <p>Un enfant du clan Kamo, considéré comme un potentiel à exploiter plutôt qu'un fils à protéger.</p>
+            </div>
+            <div class="timeline-item">
+              <span>Rupture</span>
+              <p>Une mission contre un fléau révèle son instabilité et pousse Eiko Kamo à lui retirer la vue.</p>
+            </div>
+            <div class="timeline-item">
+              <span>Transformation</span>
+              <p>Tayu devient un exorciste aveugle qui perçoit l'énergie, les intentions et les mouvements sans lumière.</p>
+            </div>
+            <div class="timeline-item">
+              <span>Anomalie</span>
+              <p>Son existence remet en question les méthodes du clan et le pousse à chercher sa propre voie.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="diplomatie">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Objectifs diplomatiques</div>
+          <h2>Empêcher le combat avant de le gagner.</h2>
+        </div>
+        <p>
+          Tayu vient d'un clan où la force, le sang et la discipline comptent plus que tout.
+          Pourtant, son objectif est d'apprendre à représenter les Kamo sans utiliser la violence.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card wide-card reveal">
+          <div class="card-icon">🕊️</div>
+          <h3>Court terme - Mission diplomatique</h3>
+          <p>
+            Tayu veut réussir une mission diplomatique simple : représenter son clan face à des
+            exorcistes hostiles, écouter, analyser la situation et comprendre les véritables causes
+            du conflit. Sa perception de l'énergie occulte lui permet de ressentir les intentions,
+            les hésitations et les tensions, même sans voir.
+          </p>
+          <p>
+            Il doit apprendre à rester calme en toutes circonstances. Si ses émotions prennent le
+            dessus, son énergie devient instable et la situation peut dégénérer. Son objectif n'est
+            pas de gagner un combat, mais d'empêcher qu'il ait lieu.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">✅</div>
+          <h3>Critères de réussite</h3>
+          <ul>
+            <li>Aucun affrontement déclenché.</li>
+            <li>Les deux parties acceptent de se calmer, même temporairement.</li>
+            <li>Le nom du clan Kamo reste respecté.</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🧠</div>
+          <h3>Méthode</h3>
+          <p>
+            Tayu veut parler peu, mais avec précision. Chaque mot doit avoir un poids, chaque
+            silence doit imposer une présence. Il ne cherche pas à avoir raison : il cherche à
+            empêcher le pire.
+          </p>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">⚖️</div>
+          <h3>Moyen terme - Diplomatie sous pression</h3>
+          <p>
+            Avec le temps, Tayu ne veut plus seulement intervenir avant les conflits, mais aussi
+            au cœur de situations déjà instables, voire violentes, pour y imposer un arrêt. Il devra
+            faire face à des exorcistes qui refusent de négocier, à des individus orgueilleux et à
+            des clans rivaux.
+          </p>
+          <p>
+            Certains verront sa cécité comme une faiblesse. D'autres tenteront de le provoquer
+            pour lui faire perdre le contrôle. Il devra donc utiliser sa maîtrise émotionnelle,
+            sa capacité à lire les intentions et le poids du nom Kamo.
+          </p>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">🏯</div>
+          <h3>Long terme - Diplomate du clan Kamo</h3>
+          <p>
+            À long terme, Tayu veut devenir un diplomate officiel du clan Kamo. Il veut représenter
+            son clan lors des crises majeures entre exorcistes et être présent lors des décisions
+            importantes du Conseil. Il ne veut plus seulement agir sur le terrain, mais aussi
+            influencer ce qui se décide au sommet.
+          </p>
+          <p>
+            Il souhaite désamorcer des conflits entre clans sans combat, créer des accords durables
+            et servir de lien entre des familles rivales. Il veut que sa parole ait du poids et que
+            sa présence suffise à ralentir la violence.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🌐</div>
+          <h3>Objectif final</h3>
+          <p>
+            Tayu ne veut pas seulement être reconnu comme un exorciste puissant. Il veut changer
+            ce que représente le clan Kamo : qu'il ne soit plus seulement craint pour sa puissance,
+            mais respecté pour sa capacité à maintenir l'équilibre.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="science">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Objectifs scientifiques</div>
+          <h2>Comprendre avant d'utiliser.</h2>
+        </div>
+        <p>
+          L'autre trajectoire du PDF place Tayu dans la section scientifique du clan Kamo, avec
+          l'ambition d'optimiser l'Arc de Sang et de dépasser les techniques héritées.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card wide-card reveal">
+          <div class="card-icon">🔬</div>
+          <h3>Court terme - Intégrer la section scientifique</h3>
+          <p>
+            Tayu veut prouver qu'il n'est pas seulement un combattant, mais aussi quelqu'un capable
+            de comprendre, analyser et améliorer les techniques maudites. Sa cécité ne l'empêche pas
+            d'analyser : elle l'aide à percevoir les flux d'énergie occulte avec précision, ainsi que
+            les variations, les déséquilibres et les pertes inutiles.
+          </p>
+          <p>
+            Il veut comprendre le lien exact entre le sang et l'énergie occulte, analyser les défauts
+            des techniques actuelles et proposer des améliorations concrètes.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">📌</div>
+          <h3>Reconnaissance initiale</h3>
+          <ul>
+            <li>Être accepté dans la section scientifique.</li>
+            <li>Voir ses analyses prises en compte.</li>
+            <li>Exister autrement que comme une simple arme.</li>
+          </ul>
+        </article>
+
+        <article class="card full-card reveal">
+          <div class="card-icon">🏹</div>
+          <h3>Moyen terme - Maîtrise et optimisation de l'Arc de Sang</h3>
+          <p>
+            L'Arc de Sang est à la fois sa force et sa faiblesse. Chaque tir lui coûte de la vie,
+            chaque erreur l'affaiblit. Tayu refuse que cette technique reste imparfaite : il veut
+            analyser la quantité exacte de sang utilisée par flèche, la conversion en énergie occulte,
+            les pertes inutiles lors du tir et la stabilité des projectiles.
+          </p>
+          <p>
+            Le Triple Tir Sanguin est aujourd'hui une technique risquée, utilisée en dernier recours.
+            Tayu veut l'étudier, le décortiquer et comprendre pourquoi il consomme autant de PV afin
+            de réduire son coût, stabiliser les trois trajectoires et maintenir la pression sans se
+            mettre en danger.
+          </p>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">🧪</div>
+          <h3>Long terme - Chercheur d'élite</h3>
+          <p>
+            À long terme, Tayu ne veut plus seulement utiliser les techniques du clan : il veut les
+            transformer. Son objectif est de devenir un chercheur d'élite de la section scientifique
+            du clan Kamo, capable de comprendre parfaitement le lien entre le sang, l'énergie occulte
+            et le corps.
+          </p>
+          <p>
+            Il veut atteindre un niveau où chaque technique est maîtrisée, mesurée et optimisée.
+            Il ne veut plus dépendre du hasard ou de l'instabilité : il veut créer un système.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🎯</div>
+          <h3>Vision scientifique</h3>
+          <ul>
+            <li>Réduire progressivement la perte de PV.</li>
+            <li>Améliorer l'efficacité de chaque tir.</li>
+            <li>Créer de nouvelles formes de projectiles.</li>
+            <li>Étudier et dépasser les anciennes techniques Kamo.</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">➳</div>
+          <h3>Nouvelles flèches</h3>
+          <ul>
+            <li>Plus rapides.</li>
+            <li>Plus précises.</li>
+            <li>Capables de changer de trajectoire.</li>
+            <li>Dotées d'effets contrôlés.</li>
+          </ul>
+        </article>
+
+        <article class="card wide-card reveal">
+          <div class="card-icon">📈</div>
+          <h3>Évolution de l'Arc de Sang</h3>
+          <p>
+            Tayu voit une progression claire : passer d'une arme puissante mais instable à une
+            technique parfaitement maîtrisée et optimisée. Il veut atteindre un point où chaque tir
+            est calculé, où aucune énergie n'est gaspillée et où son corps n'est plus détruit par
+            son propre pouvoir.
+          </p>
+          <p>
+            Son ambition est que le Triple Tir Sanguin devienne une technique normale, maîtrisée,
+            sans danger excessif.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">🏅</div>
+          <h3>Légitimité</h3>
+          <p>
+            Tayu ne cherche pas seulement la puissance. Il cherche la légitimité : être reconnu
+            comme membre officiel de la section scientifique, contributeur aux techniques du clan
+            et innovateur.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="quote reveal">
+        <p>
+          “Je suis aveugle. Je ne vois pas les flèches que je tire. Mais je ressens chaque goutte
+          de sang que je perds. Et un jour, je n'aurai plus besoin de sacrifier mon corps pour me battre.”
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 - Candidature Jujutsu Kaisen RP</span>
+      <span>Personnage : Tayu Kamo</span>
+    </footer>
+  </main>
+
+  <script>
+    const elements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    elements.forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
